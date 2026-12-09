@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=WROUDE
+Comment=Write Your Code
+Exec=AppRun
+Icon=wroude
+Categories=Development;IDE;
+Terminal=false
+StartupWMClass=Navigator.firefox-esr

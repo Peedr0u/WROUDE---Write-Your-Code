@@ -1,0 +1,70 @@
+/* ==========================================
+   FLAME ENGINE - profile/chrome/userChrome.css
+   ========================================== */
+
+/* Remove a barra de navegação, barra de endereço e botões */
+#nav-bar,
+#urlbar-container,
+#urlbar,
+#identity-box,
+#tracking-protection-icon-container,
+#page-action-buttons {
+    display: none !important;
+    visibility: collapse !important;
+    height: 0 !important;
+}
+
+/* Remove a barra de abas e cabeçalho principal */
+#TabsToolbar,
+#TabsToolbar-customization-target,
+.tabbrowser-tab,
+#alltabs-button,
+#new-tab-button {
+    display: none !important;
+    visibility: collapse !important;
+    height: 0 !important;
+}
+
+/* Remove o menu superior (Ficheiro, Editar, Ver, etc.) */
+#toolbar-menubar,
+#menubar-items {
+    display: none !important;
+    visibility: collapse !important;
+}
+
+/* Remove a barra lateral (Sidebar) e painéis adicionais */
+#sidebar-box,
+#sidebar-header,
+#sidebar-splitter {
+    display: none !important;
+    visibility: collapse !important;
+    width: 0 !important;
+}
+
+/* Garante que a área de conteúdo (HTML) ocupe 100% do ecrã sem bordas */
+#main-window,
+#content-deck,
+#browser,
+appcontent,
+#appcontent,
+browser[type="content"] {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background-color: #000000 !important;
+}
+
+/* ==========================================
+   BLOQUEIO TOTAL DO MENU DE CONTEXTO (CLICK DIREITO)
+   ========================================== */
+
+#contentAreaContextMenu {
+    display: none !important;
+    visibility: collapse !important;
+    pointer-events: none !important;
+}
+
+/* Esconde o painel de links e status no canto inferior esquerdo */
+#statuspanel {
+    display: none !important;
+}

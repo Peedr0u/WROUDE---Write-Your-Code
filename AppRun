@@ -1,0 +1,88 @@
+#!/bin/bash
+HERE="$(dirname "$(readlink -f "$0")")"
+
+APP="$HERE/usr/share/wroude"
+PHP="$APP/php"
+FIREFOX="$APP/bin/firefox/firefox"
+PROFILE="$HOME/.local/share/wroude/profile"
+CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/wroude"
+SETTINGS_FILE="$CONFIG_DIR/settings.json"
+BOOKMARKS_FILE="$CONFIG_DIR/bookmarks.json"
+
+# xdotool e wmctrl vêm de dentro do AppImage (só para os servidores)
+export PATH="$HERE/usr/bin:$PATH"
+export LD_LIBRARY_PATH="$HERE/usr/lib"
+
+# Firefox em X11/XWayland (necessário para xdotool e wmctrl)
+export GDK_BACKEND=x11
+export MOZ_ENABLE_WAYLAND=0
+
+# O AppImage é só de leitura: copia o perfil na primeira vez
+mkdir -p "$HOME/.local/share/wroude"
+[ -d "$PROFILE" ] || cp -r "$APP/profile" "$PROFILE"
+
+# Mantém o menu de contexto bloqueado sem ocultar popups nativos, como o de <select>
+PROFILE_CSS="$PROFILE/chrome/userChrome.css"
+if [ -f "$PROFILE_CSS" ]; then
+  sed -i '/^#contentAreaContextMenu,$/,/^}/{
+    s/^#contentAreaContextMenu,$/#contentAreaContextMenu {/
+    /^#mainPopupSet,$/d
+    /^menupopup {$/d
+  }' "$PROFILE_CSS"
+fi
+
+PROFILE_PREFS="$PROFILE/user.js"
+if [ -f "$PROFILE_PREFS" ]; then
+  for preferencia in signon.rememberSignons signon.autofillForms signon.showAutoCompleteFooter; do
+    if ! grep -q "user_pref(\"$preferencia\", false);" "$PROFILE_PREFS"; then
+      printf '\nuser_pref("%s", false);\n' "$preferencia" >> "$PROFILE_PREFS"
+    fi
+  done
+fi
+
+mkdir -p "$CONFIG_DIR"
+if [ ! -f "$SETTINGS_FILE" ]; then
+  cp "$APP/WROUDE/settings/settings.json" "$SETTINGS_FILE"
+fi
+export WROUDE_SETTINGS_FILE="$SETTINGS_FILE"
+if [ ! -f "$BOOKMARKS_FILE" ]; then
+  cp "$APP/WROUDE/settings/bookmarks.json" "$BOOKMARKS_FILE"
+fi
+export WROUDE_BOOKMARKS_FILE="$BOOKMARKS_FILE"
+
+abrir_firefox() {
+  local tentativa
+  local wmctrl="$HERE/usr/bin/wmctrl"
+  env -u LD_LIBRARY_PATH "$FIREFOX" --class WROUDE --name wroude \
+    -no-remote \
+    -profile "$PROFILE" \
+    "http://127.0.0.1:8283/index.php?WROUDE_TOKEN=abc123" &
+  local firefox_pid=$!
+
+  if [ -x "$wmctrl" ]; then
+    for tentativa in {1..50}; do
+      "$wmctrl" -r WROUDE -N WROUDE 2>/dev/null && break
+      kill -0 "$firefox_pid" 2>/dev/null || break
+      sleep 0.2
+    done
+  fi
+
+  wait "$firefox_pid"
+}
+
+# Verifica se as duas portas já estão ativas
+PORTAS_ATIVAS=$(ss -tuln | grep -E '127\.0\.0\.1:(8282|8283)' | wc -l)
+
+if [ "$PORTAS_ATIVAS" -eq 2 ]; then
+  # Servidores já estão a correr: só abre o Firefox
+  abrir_firefox
+else
+  # Servidores
+  cd "$APP/WROUDE" && WROUDE_TOKEN=abc123 "$PHP" -S 127.0.0.1:8283 &
+  cd "$APP/WROUDE/backend" && WROUDE_TOKEN=abc123 "$PHP" server.php start &
+
+  sleep 2
+
+  # Firefox (sem o LD_LIBRARY_PATH das ferramentas)
+  abrir_firefox
+fi

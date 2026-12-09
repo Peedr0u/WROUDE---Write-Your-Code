@@ -1,0 +1,131 @@
+# =========================================================================
+# WROUDE — ficheiros que não devem ir para o GitHub
+# =========================================================================
+# Este repositório deve conter apenas código-fonte, scripts e assets.
+# Os binários de terceiros (Firefox, PHP, bibliotecas, xdotool/wmctrl)
+# e os pacotes .deb usados no build ficam de fora.
+# O código-fonte do Workerman está incluído em usr/share/wroude/WROUDE/backend/Workerman.
+# Ver o README para obter/instalar os binários e ferramentas.
+
+# -------------------------------------------------------------------------
+# Artefactos de build / distribuição
+# -------------------------------------------------------------------------
+*.AppImage
+*.AppImage.*
+*.zsync
+/dist/
+/build/
+/out/
+/target/
+/squashfs-root/
+*.squashfs
+*.deb
+*.rpm
+
+# -------------------------------------------------------------------------
+# Binários e dependências de terceiros incluídos no AppDir
+# -------------------------------------------------------------------------
+/usr/share/wroude/bin/
+/usr/share/wroude/php
+/usr/lib/
+/usr/bin/xdotool
+/usr/bin/wmctrl
+/usr/share/wroude/tools/
+
+# Workerman source is vendored in usr/share/wroude/WROUDE/backend/Workerman.
+# Keep its upstream MIT license; generated logs are excluded separately.
+
+# -------------------------------------------------------------------------
+# Ficheiros de estado / runtime
+# -------------------------------------------------------------------------
+*.log
+*.pid
+*.status
+*.sock
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+*.orig
+*.rej
+*.swp
+*.swo
+*.swx
+*~
+
+# -------------------------------------------------------------------------
+# Sistemas operativos / ambientes gráficos
+# -------------------------------------------------------------------------
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.directory
+.Trash-*
+
+# -------------------------------------------------------------------------
+# Bases de dados locais
+# -------------------------------------------------------------------------
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# -------------------------------------------------------------------------
+# Segredos / configuração local
+# -------------------------------------------------------------------------
+.env
+.env.*
+*.local
+secrets.json
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# -------------------------------------------------------------------------
+# IDEs / editores
+# -------------------------------------------------------------------------
+.vscode/
+.idea/
+*.iml
+*.code-workspace
+.project
+.classpath
+.settings/
+.factorypath
+.history/
+
+# -------------------------------------------------------------------------
+# Dependências locais (se forem usadas)
+# -------------------------------------------------------------------------
+node_modules/
+vendor/
+.npm/
+.yarn/
+.pnpm-store/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# -------------------------------------------------------------------------
+# Perfil Firefox: manter o template (user.js e chrome/), ignorar runtime
+# -------------------------------------------------------------------------
+/usr/share/wroude/profile/prefs.js
+/usr/share/wroude/profile/*.sqlite
+/usr/share/wroude/profile/cache/
+/usr/share/wroude/profile/cache2/
+/usr/share/wroude/profile/crashes/
+/usr/share/wroude/profile/minidumps/
+/usr/share/wroude/profile/sessionstore-backups/
+/usr/share/wroude/profile/storage/
+/usr/share/wroude/profile/datareporting/
+/usr/share/wroude/profile/saved-telemetry-pings/
