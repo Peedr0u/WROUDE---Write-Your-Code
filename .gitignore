@@ -1,11 +1,6 @@
 # =========================================================================
 # WROUDE — ficheiros que não devem ir para o GitHub
 # =========================================================================
-# Este repositório deve conter apenas código-fonte, scripts e assets.
-# Os binários de terceiros (Firefox, PHP, bibliotecas, xdotool/wmctrl)
-# e os pacotes .deb usados no build ficam de fora.
-# O código-fonte do Workerman está incluído em usr/share/wroude/WROUDE/backend/Workerman.
-# Ver o README para obter/instalar os binários e ferramentas.
 
 # -------------------------------------------------------------------------
 # Artefactos de build / distribuição
